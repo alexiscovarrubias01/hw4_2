@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="{% static 'photobooth/Assets/fish-photobooth/favicon.png' %}" type="image/x-icon" /> <!-- corrected  path by removing / from the start-->
+  <link rel="stylesheet" href="{% static 'photobooth/StyleSheets/home.css' %}" />
+</head>
+<body>
+  <div class="logo">
+    <img src="{% static 'photobooth/Assets/fish-photobooth/logo-new.png' %}" alt="Logo">
+  </div>
+
+  <div class="menu-container">
+    <div class="menu-header"></div>
+    <form action="{% url 'camera' %}" method="GET"> <!-- added url for the correct routing -->
+    <button id="menu-camera-button">Take photos</button>
+    </form>
+    <form action="{% url 'upload' %}" method="POST">  <!-- added url for the correct routing-->
+      {% csrf_token %}
+    <button id="menu-upload-button">Upload photos</button>
+    </form>
+  </div>
+
+  <script src="{% static 'photobooth/Javascripts/home.js' %}"></script>
+</body>
+</html>
